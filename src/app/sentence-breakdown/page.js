@@ -62,6 +62,44 @@ const DEFAULT_FONT_SETTINGS = {
   sentence: 18,    // px ประโยคเต็มและคำแปล
 };
 
+const MODEL_VERSIONS = [
+  {
+    id: "hsk-v3",
+    label: "HSK Model v3.0 — Trained NLP + Hybrid (แนะนำ)",
+    badge: "v3.0",
+    requiresApiKey: false,
+    description: "เทรนจาก HSK 300 ประโยค 3 (306 ข้อ) • Viterbi ตัดคำ F1 88.0% + ถอดรากศัพท์อัตโนมัติ + แปลประโยคเต็ม",
+  },
+  {
+    id: "hsk-v3-offline",
+    label: "HSK Model v3.0 — Offline 100% (เร็วมาก ไม่ใช้เน็ต)",
+    badge: "v3.0 Offline",
+    requiresApiKey: false,
+    description: "รันโมเดลที่เทรนแบบ Offline ล้วน (< 1ms/ประโยค) ไม่เรียก Google Translate ไม่ติด Rate Limit",
+  },
+  {
+    id: "hsk-v2-legacy",
+    label: "Smart Dictionary v2.0 — รุ่นเดิม (Intl.Segmenter)",
+    badge: "v2.0",
+    requiresApiKey: false,
+    description: "ใช้ตัวตัดคำ Intl.Segmenter + พจนานุกรม HSK รุ่นก่อนหน้า สำหรับเปรียบเทียบผลลัพธ์",
+  },
+  {
+    id: "gemini-2.0-flash",
+    label: "AI Gemini 2.0 Flash — Google AI (ใช้ API Key)",
+    badge: "Gemini 2.0",
+    requiresApiKey: true,
+    description: "ใช้ Google Gemini 2.0 Flash วิเคราะห์โครงสร้างและรากศัพท์ด้วย System Prompt",
+  },
+  {
+    id: "gemini-2.5-flash",
+    label: "AI Gemini 2.5 Flash — Google AI (ใช้ API Key)",
+    badge: "Gemini 2.5",
+    requiresApiKey: true,
+    description: "ใช้ Google Gemini 2.5 Flash รุ่นล่าสุดสำหรับประโยคซับซ้อน (ต้องใส่ API Key)",
+  },
+];
+
 const buildGoogleDocsContent = (items, fontSettings = DEFAULT_FONT_SETTINGS) => {
   const WORDS_PER_ROW = 8;
   const scale = (fontSettings.scale || 100) / 100;
@@ -198,7 +236,7 @@ export default function SentenceBreakdown() {
   const [showLibraryModal, setShowLibraryModal] = useState(false);
   const [selectedWeek, setSelectedWeek] = useState(1);
   const [searchHskQuery, setSearchHskQuery] = useState("");
-  const [aiMode, setAiMode] = useState(false);
+  const [modelVersion, setModelVersion] = useState("hsk-v3");
   const [geminiApiKey, setGeminiApiKey] = useState("");
   const [showPromptModal, setShowPromptModal] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -238,6 +276,10 @@ export default function SentenceBreakdown() {
       if (saved) setItems(normalizeItems(JSON.parse(saved)));
       const savedKey = localStorage.getItem("chinese_gemini_api_key");
       if (savedKey) setGeminiApiKey(savedKey);
+      const savedModelVersion = localStorage.getItem("chinese_model_version");
+      if (savedModelVersion && MODEL_VERSIONS.some((m) => m.id === savedModelVersion)) {
+        setModelVersion(savedModelVersion);
+      }
       const savedFonts = localStorage.getItem("chinese_font_settings");
       if (savedFonts) {
         try {
@@ -302,6 +344,16 @@ export default function SentenceBreakdown() {
       else localStorage.removeItem("chinese_gemini_api_key");
     } catch {}
   };
+
+  const handleSelectModelVersion = (versionId) => {
+    setModelVersion(versionId);
+    try {
+      localStorage.setItem("chinese_model_version", versionId);
+    } catch {}
+  };
+
+  const activeModelInfo =
+    MODEL_VERSIONS.find((m) => m.id === modelVersion) || MODEL_VERSIONS[0];
 
   const loadHskSentence = (hskItem) => {
     const hasOnlyEmptyItem =
@@ -378,8 +430,9 @@ export default function SentenceBreakdown() {
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 sentences: batch,
-                apiKey: geminiApiKey || undefined,
-                mode: aiMode ? "ai" : "smart"
+                apiKey: activeModelInfo.requiresApiKey ? (geminiApiKey || undefined) : undefined,
+                modelVersion,
+                mode: activeModelInfo.requiresApiKey ? "ai" : "smart"
               })
             });
             const data = await response.json();
@@ -427,7 +480,7 @@ export default function SentenceBreakdown() {
 
       setItems((current) => hasOnlyEmptyItem ? newItems : [...current, ...newItems]);
       setQuickInput("");
-      setNotice(`วิเคราะห์และสร้าง ${newItems.length} ประโยคเรียบร้อย`);
+      setNotice(`วิเคราะห์และสร้าง ${newItems.length} ประโยคเรียบร้อย (${activeModelInfo.badge})`);
     } catch (error) {
       console.error("Failed to analyze sentences", error);
       setNotice(error.message || "วิเคราะห์ประโยคไม่สำเร็จ");
@@ -823,38 +876,48 @@ export default function SentenceBreakdown() {
               <h2 className="text-sm font-bold text-indigo-700 flex items-center gap-2">
                 <ZapIcon /> สร้างอัตโนมัติจากประโยคจีน
               </h2>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowPromptModal(true)}
-                  className="px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors flex items-center gap-1"
-                >
-                  <SparklesIcon /> ดู AI Prompt
-                </button>
-                <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
-                  <button
-                    type="button"
-                    onClick={() => setAiMode(false)}
-                    className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${!aiMode ? "bg-white text-indigo-700 shadow-xs" : "text-slate-500 hover:text-slate-700"}`}
-                  >
-                    Smart (คลัง 300)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAiMode(true)}
-                    className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all flex items-center gap-1 ${aiMode ? "bg-indigo-600 text-white shadow-xs" : "text-slate-500 hover:text-slate-700"}`}
-                  >
-                    <SparklesIcon /> AI (Gemini)
-                  </button>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => setShowPromptModal(true)}
+                className="px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors flex items-center gap-1"
+              >
+                <SparklesIcon /> ดู AI Prompt
+              </button>
             </div>
 
-            {aiMode && (
+            {/* Model Version Selector Dropdown */}
+            <div className="mb-3 p-3 bg-slate-50 border border-slate-200 rounded-xl flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor="model-version-select" className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <SparklesIcon /> เลือกเวอร์ชันโมเดล (Model Version):
+                </label>
+                <span className="px-2 py-0.5 text-[11px] font-bold rounded-md bg-indigo-100 text-indigo-700">
+                  {activeModelInfo.badge}
+                </span>
+              </div>
+              <select
+                id="model-version-select"
+                value={modelVersion}
+                onChange={(e) => handleSelectModelVersion(e.target.value)}
+                disabled={isAnalyzing}
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer disabled:opacity-60"
+              >
+                {MODEL_VERSIONS.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                {activeModelInfo.description}
+              </p>
+            </div>
+
+            {activeModelInfo.requiresApiKey && (
               <div className="mb-3 p-3 bg-indigo-50/70 border border-indigo-100 rounded-xl flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-indigo-900 flex items-center gap-1">
-                    <SparklesIcon /> Gemini API Key (ตัวเลือกเสริม):
+                    <SparklesIcon /> Gemini API Key ({activeModelInfo.badge}):
                   </span>
                   <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">
                     รับคีย์ฟรีที่ Google AI Studio →
@@ -864,7 +927,7 @@ export default function SentenceBreakdown() {
                   type="password"
                   value={geminiApiKey}
                   onChange={(e) => handleSaveApiKey(e.target.value)}
-                  placeholder="AIzaSy... (หากเว้นว่างจะใช้คีย์ของระบบหรือ Smart Fallback)"
+                  placeholder="AIzaSy... (หากเว้นว่างจะใช้ HSK Model v3.0 แทนอัตโนมัติ)"
                   className="w-full px-3 py-1.5 bg-white border border-indigo-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
                 />
               </div>

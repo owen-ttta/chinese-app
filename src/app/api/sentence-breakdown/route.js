@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import hsk300 from "@/data/hsk300.json";
+import morphemeDict from "@/data/morphemeDict.json";
 import charDict from "@/data/charDict.json";
 import pinyinDict from "@/data/pinyinDict.json";
 import wordThaiDict from "@/data/wordThaiDict.json";
@@ -18,12 +19,62 @@ const MAX_SENTENCE_LENGTH = 500;
 const NO_DIRECT_MEANING_WORDS = new Set([
   "的", "地", "得", "了", "着", "过", "吗", "呢", "吧", "啊", "呀", "嘛", "么"
 ]);
+const LEARNING_BOUNDARY_CHARS = new Set(
+  Array.from("我你他她它爱好很是的地得有在不没吗呢吧啊呀嘛么了着过去来想要会能给把被和也都")
+);
+const PRESERVED_WORDS = new Set([
+  "没有", "我们", "你们", "他们", "她们", "它们", "喜欢", "可以", "因为",
+  "所以", "但是", "还是", "已经", "正在", "知道", "觉得"
+]);
+
+const AVAILABLE_MODELS = [
+  {
+    id: "hsk-v3",
+    name: "HSK Model v3.0 (Trained NLP + Hybrid)",
+    version: "3.0.0",
+    recommended: true,
+    requiresApiKey: false,
+    description: "โมเดลที่เทรนจาก HSK 300 ประโยค 3 (306 ข้อ) — Viterbi CWS F1 88.0% + รากศัพท์อัตโนมัติ + แปลประโยคเต็ม",
+  },
+  {
+    id: "hsk-v3-offline",
+    name: "HSK Model v3.0 (Offline 100%)",
+    version: "3.0.0-offline",
+    recommended: false,
+    requiresApiKey: false,
+    description: "รันโมเดล v3 แบบ Offline ล้วน (< 1ms/ประโยค) ไม่เรียก API ภายนอก ไม่ติด Rate Limit",
+  },
+  {
+    id: "hsk-v2-legacy",
+    name: "Smart Dictionary v2.0 (รุ่นเดิม)",
+    version: "2.0.0",
+    recommended: false,
+    requiresApiKey: false,
+    description: "ใช้ตัวตัดคำ Intl.Segmenter + พจนานุกรม HSK รุ่นก่อนหน้า (สำหรับเปรียบเทียบ)",
+  },
+  {
+    id: "gemini-2.0-flash",
+    name: "AI Gemini 2.0 Flash (Google AI)",
+    version: "gemini-2.0-flash",
+    recommended: false,
+    requiresApiKey: true,
+    description: "วิเคราะห์ประโยคด้วย Google Gemini 2.0 Flash + System Prompt",
+  },
+  {
+    id: "gemini-2.5-flash",
+    name: "AI Gemini 2.5 Flash (Google AI)",
+    version: "gemini-2.5-flash",
+    recommended: false,
+    requiresApiKey: true,
+    description: "วิเคราะห์ประโยคด้วย Google Gemini 2.5 Flash รุ่นล่าสุด",
+  },
+];
 
 // In-memory translation cache (survives across requests in the Node process)
 const translationCache = new Map();
 
 let lastRequestTime = 0;
-const MIN_REQUEST_INTERVAL_MS = 60; // Safe spacing between Google Translate calls
+const MIN_REQUEST_INTERVAL_MS = 60;
 
 const safeTranslate = async (text, to, includeRomanization = false) => {
   if (!text || !text.trim()) return { translatedText: "", pinyin: "" };
@@ -33,7 +84,6 @@ const safeTranslate = async (text, to, includeRomanization = false) => {
     return translationCache.get(cacheKey);
   }
 
-  // Throttle requests
   const now = Date.now();
   const timeSinceLast = now - lastRequestTime;
   if (timeSinceLast < MIN_REQUEST_INTERVAL_MS) {
@@ -42,7 +92,6 @@ const safeTranslate = async (text, to, includeRomanization = false) => {
   lastRequestTime = Date.now();
 
   try {
-    // Primary: Google Translate with client=at (unblocked, returns both translation & pinyin)
     const params = new URLSearchParams({
       client: "at",
       sl: "zh-CN",
@@ -86,7 +135,6 @@ const safeTranslate = async (text, to, includeRomanization = false) => {
       return result;
     }
 
-    // Secondary fallback: clients5 endpoint
     const fallbackUrl = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=zh-CN&tl=${to}&q=${encodeURIComponent(text)}`;
     const fbResponse = await fetch(fallbackUrl, {
       headers: {
@@ -137,14 +185,58 @@ const mapWithConcurrency = async (values, limit, mapper) => {
 };
 
 /**
- * Primary Analyzer powered by the trained HSK 300 v3 NLP Model:
- *   1. Exact ground truth lookup (306 curated HSK v3 sentences)
- *   2. Trained Averaged Structured Perceptron + Viterbi Decoder for Word Segmentation
- *   3. Context-Aware Thai Gloss & Pinyin Disambiguator
- *   4. Positional Morpheme Composer (`topNote` & `showTopArrow`)
- *   5. Translation API fallback ONLY for OOV words / full-sentence English & Thai
+ * Model v3.0 — Pure Offline Mode (zero external network calls)
  */
-const analyzeSentenceWithModel = async (sentence) => {
+const analyzeSentenceModelV3Offline = (sentence) => {
+  const matched = lookupGroundTruth(sentence);
+  if (matched) {
+    return {
+      hanzi: matched.hanzi,
+      pinyin: matched.pinyin,
+      thai: matched.thai,
+      english: matched.english,
+      blocks: matched.blocks,
+    };
+  }
+
+  const words = segmentWithTrainedModel(sentence);
+  if (words.length === 0) throw new Error("No Chinese words found");
+
+  const blocks = words.map((word, idx) => {
+    const prevW = idx > 0 ? words[idx - 1] : "<BOS>";
+    const nextW = idx + 1 < words.length ? words[idx + 1] : "<EOS>";
+    const thai = predictWordThai(word, prevW, nextW) || (NO_DIRECT_MEANING_WORDS.has(word) ? "0" : "");
+    const pinyin = predictWordPinyin(word, prevW, nextW, idx === 0) || "";
+    const morph = predictMorphemeBreakdown(word);
+    const topNote = morph.parts
+      ? morph.parts.map((p) => (p !== null ? p : "?")).join(" + ")
+      : morph.topNote;
+
+    return {
+      hanzi: word,
+      pinyin,
+      thai: thai || "0",
+      topNote,
+      showTopArrow: morph.showTopArrow,
+    };
+  });
+
+  const fullPinyin = blocks.map((b) => b.pinyin).filter(Boolean).join(" ");
+  const fullThai = blocks.map((b) => b.thai).filter((t) => t && t !== "0").join(" ");
+
+  return {
+    hanzi: sentence,
+    pinyin: fullPinyin,
+    thai: fullThai,
+    english: "",
+    blocks,
+  };
+};
+
+/**
+ * Model v3.0 — Trained NLP + Hybrid Fallback
+ */
+const analyzeSentenceWithModelV3 = async (sentence) => {
   const matched = lookupGroundTruth(sentence);
   if (matched) {
     return {
@@ -164,7 +256,6 @@ const analyzeSentenceWithModel = async (sentence) => {
     if (!pred.parts) {
       return { topNote: pred.topNote, showTopArrow: pred.showTopArrow };
     }
-    // Fill only the OOV characters via translation fallback
     const chars = Array.from(word.replace(/[^\p{Script=Han}]/gu, ""));
     const filled = [];
     for (let i = 0; i < pred.parts.length; i += 1) {
@@ -235,8 +326,105 @@ const analyzeSentenceWithModel = async (sentence) => {
   };
 };
 
-const analyzeWithGemini = async (sentences, apiKey) => {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+/**
+ * Legacy Smart v2.0 — Intl.Segmenter + Flat HSK Dictionary
+ */
+const segmentChineseLegacyV2 = (sentence) => {
+  const segmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });
+  return [...segmenter.segment(sentence)]
+    .filter((part) => part.isWordLike && /[\p{Script=Han}]/u.test(part.segment))
+    .flatMap((part) => {
+      const word = part.segment;
+      if (PRESERVED_WORDS.has(word)) return word;
+      const refined = [];
+      let lexicalBuffer = "";
+      const flushBuffer = () => {
+        if (lexicalBuffer) refined.push(lexicalBuffer);
+        lexicalBuffer = "";
+      };
+      Array.from(word).forEach((character) => {
+        if (LEARNING_BOUNDARY_CHARS.has(character)) {
+          flushBuffer();
+          refined.push(character);
+        } else {
+          lexicalBuffer += character;
+        }
+      });
+      flushBuffer();
+      return refined;
+    });
+};
+
+const analyzeSentenceLegacyV2 = async (sentence) => {
+  const matched = lookupGroundTruth(sentence);
+  if (matched) {
+    return {
+      hanzi: matched.hanzi,
+      pinyin: matched.pinyin,
+      thai: matched.thai,
+      english: matched.english,
+      blocks: matched.blocks,
+    };
+  }
+
+  const words = segmentChineseLegacyV2(sentence);
+  if (words.length === 0) throw new Error("No Chinese words found");
+
+  const getCharBreakdown = async (word) => {
+    if (morphemeDict[word]) {
+      return { topNote: morphemeDict[word], showTopArrow: true };
+    }
+    const chars = Array.from(word);
+    if (chars.length < 2) return { topNote: "", showTopArrow: false };
+    const meanings = [];
+    for (const ch of chars) {
+      if (ch === "子" || ch === "儿" || NO_DIRECT_MEANING_WORDS.has(ch)) {
+        meanings.push("0");
+      } else if (charDict[ch]) {
+        meanings.push(charDict[ch]);
+      } else {
+        const res = await safeTranslate(ch, "th");
+        meanings.push(res.translatedText && res.translatedText !== ch ? res.translatedText : "0");
+      }
+    }
+    return { topNote: meanings.join(" + "), showTopArrow: true };
+  };
+
+  const [thaiSentence, englishSentence, wordDetails] = await Promise.all([
+    safeTranslate(sentence, "th", true),
+    safeTranslate(sentence, "en"),
+    mapWithConcurrency(words, 4, async (word) => {
+      const [result, breakdown] = await Promise.all([
+        wordThaiDict[word] && pinyinDict[word]
+          ? Promise.resolve({ translatedText: wordThaiDict[word], pinyin: pinyinDict[word] })
+          : safeTranslate(word, "th", true),
+        getCharBreakdown(word),
+      ]);
+      const hasDirectMeaning =
+        !NO_DIRECT_MEANING_WORDS.has(word) &&
+        result.translatedText &&
+        result.translatedText !== word;
+      return {
+        hanzi: word,
+        pinyin: result.pinyin || pinyinDict[word] || "",
+        thai: hasDirectMeaning ? result.translatedText : (wordThaiDict[word] || "0"),
+        ...breakdown,
+      };
+    }),
+  ]);
+
+  return {
+    hanzi: sentence,
+    pinyin: thaiSentence.pinyin || "",
+    thai: thaiSentence.translatedText || "",
+    english: englishSentence.translatedText || "",
+    blocks: wordDetails,
+  };
+};
+
+const analyzeWithGemini = async (sentences, apiKey, geminiModel = "gemini-2.0-flash") => {
+  const safeModel = geminiModel === "gemini-2.5-flash" ? "gemini-2.5-flash" : "gemini-2.0-flash";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${safeModel}:generateContent?key=${apiKey}`;
   const prompt = `${SYSTEM_PROMPT}\n\nกรุณาวิเคราะห์ประโยคต่อไปนี้:\n${sentences.map((s, idx) => `${idx + 1}. ${s}`).join("\n")}`;
 
   const response = await fetch(url, {
@@ -283,7 +471,10 @@ export async function GET(request) {
     const num = searchParams.get("num");
 
     if (info === "model") {
-      return NextResponse.json({ model: MODEL_METADATA });
+      return NextResponse.json({
+        model: MODEL_METADATA,
+        availableModels: AVAILABLE_MODELS,
+      });
     }
 
     if (num) {
@@ -318,13 +509,14 @@ export async function GET(request) {
       totalSentences: hsk300.length,
       weeks: weeksSummary,
       model: MODEL_METADATA,
+      availableModels: AVAILABLE_MODELS,
     });
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
 
-// POST handler: analyze sentences via Trained NLP Model or Gemini AI
+// POST handler: analyze sentences using selected modelVersion
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -354,27 +546,66 @@ export async function POST(request) {
       );
     }
 
-    // Check API Key for AI mode
     const apiKey = body?.apiKey || request.headers.get("x-gemini-key") || process.env.GEMINI_API_KEY;
-    const preferAI = body?.mode === "ai" || Boolean(apiKey);
+    const requestedVersion =
+      body?.modelVersion ||
+      (body?.mode === "ai" ? "gemini-2.0-flash" : "hsk-v3");
 
-    if (preferAI && apiKey) {
-      try {
-        const aiResults = await analyzeWithGemini(sentences, apiKey);
-        return NextResponse.json({ results: aiResults, source: "ai" });
-      } catch (aiError) {
-        console.warn("AI analysis failed, falling back to trained NLP model:", aiError.message);
+    // 1. Gemini AI models
+    if (requestedVersion === "gemini-2.0-flash" || requestedVersion === "gemini-2.5-flash") {
+      if (apiKey) {
+        try {
+          const aiResults = await analyzeWithGemini(sentences, apiKey, requestedVersion);
+          return NextResponse.json({
+            results: aiResults,
+            source: requestedVersion,
+            modelVersion: requestedVersion,
+          });
+        } catch (aiError) {
+          console.warn(`AI (${requestedVersion}) failed, falling back to hsk-v3:`, aiError.message);
+        }
       }
+      // Graceful fallback to HSK Model v3.0 if no key or Gemini fails
+      const fallbackResults = await mapWithConcurrency(sentences, 2, (sent) =>
+        analyzeSentenceWithModelV3(sent)
+      );
+      return NextResponse.json({
+        results: fallbackResults,
+        source: "hsk-v3-fallback",
+        modelVersion: "hsk-v3",
+      });
     }
 
-    // Primary: Trained HSK 300 v3 NLP Model (Viterbi CWS + Context Gloss/Pinyin + Positional Morphemes)
+    // 2. Pure Offline HSK Model v3.0
+    if (requestedVersion === "hsk-v3-offline") {
+      const results = sentences.map((sent) => analyzeSentenceModelV3Offline(sent));
+      return NextResponse.json({
+        results,
+        source: "hsk-v3-offline",
+        modelVersion: "hsk-v3-offline",
+      });
+    }
+
+    // 3. Legacy Smart Dictionary v2.0
+    if (requestedVersion === "hsk-v2-legacy") {
+      const results = await mapWithConcurrency(sentences, 2, (sent) =>
+        analyzeSentenceLegacyV2(sent)
+      );
+      return NextResponse.json({
+        results,
+        source: "hsk-v2-legacy",
+        modelVersion: "hsk-v2-legacy",
+      });
+    }
+
+    // 4. Default: HSK Model v3.0 (Trained NLP + Hybrid)
     const results = await mapWithConcurrency(sentences, 2, (sent) =>
-      analyzeSentenceWithModel(sent)
+      analyzeSentenceWithModelV3(sent)
     );
     return NextResponse.json({
       results,
       source: "trained-model-v3",
-      modelVersion: MODEL_METADATA.version,
+      modelVersion: "hsk-v3",
     });
   } catch (error) {
     console.error("Sentence breakdown error:", error);
