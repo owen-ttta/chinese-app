@@ -1,0 +1,41 @@
+{
+  "modelName": "hsk300-v3-chinese-breakdown-model",
+  "version": "3.0.0",
+  "trainedAt": "2026-12-05T10:42:36.309991+00:00",
+  "stats": {
+    "totalSentences": 306,
+    "totalTokens": 1214,
+    "uniqueWords": 420,
+    "uniqueMultiCharWords": 252,
+    "uniqueMorphemeCompounds": 246,
+    "uniqueCharMorphemes": 404,
+    "uniqueCharPinyin": 188,
+    "perceptronFeatures": 10494,
+    "trainingExactSentenceAccPct": 99.35
+  },
+  "crossValidation5Fold": {
+    "folds": 5,
+    "evaluated_sentences": 306,
+    "segmentation": {
+      "precision": 88.25,
+      "recall": 87.81,
+      "f1": 88.03,
+      "exact_sentence_accuracy": 73.2
+    },
+    "thai_gloss": {
+      "coverage_pct": 78.83,
+      "accuracy_on_covered_pct": 82.34,
+      "overall_accuracy_pct": 64.91
+    },
+    "pinyin": {
+      "coverage_pct": 78.5,
+      "accuracy_on_covered_pct": 98.22,
+      "overall_accuracy_pct": 77.1
+    },
+    "morpheme_topnote": {
+      "arrow_classification_accuracy_pct": 98.43,
+      "full_morpheme_coverage_pct": 68.86,
+      "exact_morpheme_match_on_covered_pct": 54.42
+    }
+  }
+}

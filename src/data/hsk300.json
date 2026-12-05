@@ -1769,7 +1769,7 @@
     },
     "blocks": [
       {
-        "topNote": "ปัจจุบัน  + ท้องฟ้า",
+        "topNote": "ปัจจุบัน + ท้องฟ้า",
         "showTopArrow": true,
         "thai": "วันนี้",
         "hanzi": "今天",
@@ -3225,7 +3225,7 @@
         "pinyin": "Wǒ"
       },
       {
-        "topNote": "ดีใจ  + ยินดี",
+        "topNote": "ดีใจ + ยินดี",
         "showTopArrow": true,
         "thai": "ชอบ",
         "hanzi": "喜欢",
@@ -4079,7 +4079,7 @@
     },
     "blocks": [
       {
-        "topNote": "ก่อนหน้า  + วัน",
+        "topNote": "ก่อนหน้า + วัน",
         "showTopArrow": true,
         "thai": "เมื่อวาน",
         "hanzi": "昨天",
@@ -4705,7 +4705,7 @@
       "hanzi": "明天考试。",
       "pinyin": "Míngtiān kǎoshì.",
       "english": "The exam is tomorrow.",
-      "thai": "พรุ่งนี้สอบแล้ว"
+      "thai": "พรุ่งนี้สอบ"
     },
     "blocks": [
       {
@@ -4733,7 +4733,7 @@
       "hanzi": "可以吗？",
       "pinyin": "Kěyǐ ma?",
       "english": "May I?",
-      "thai": "ฉันขอได้ไหม?"
+      "thai": "ได้ไหม? / แบบนั้นได้ไหม? / ขออนุญาตได้ไหม?"
     },
     "blocks": [
       {
@@ -4782,7 +4782,7 @@
       "hanzi": "老老师。",
       "pinyin": "Lǎo lǎoshī.",
       "english": "Old teacher.",
-      "thai": "ครูเก่า."
+      "thai": "ครูอาวุโส."
     },
     "blocks": [
       {
@@ -4793,7 +4793,7 @@
         "pinyin": "Lǎo"
       },
       {
-        "topNote": "อาวุโส  + ผู้เชี่ยวชาญ",
+        "topNote": "อาวุโส + ผู้เชี่ยวชาญ",
         "showTopArrow": true,
         "thai": "ครู",
         "hanzi": "老师",
@@ -4949,7 +4949,7 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ดู",
+        "thai": "เจอ",
         "hanzi": "见",
         "pinyin": "jiàn"
       }
@@ -4977,12 +4977,12 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ใช่",
+        "thai": "เป็น",
         "hanzi": "是",
         "pinyin": "shì"
       },
       {
-        "topNote": "ชาย + ประชากร",
+        "topNote": "ชาย + คน",
         "showTopArrow": true,
         "thai": "ผู้ชาย",
         "hanzi": "男人",
@@ -5005,7 +5005,7 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ที่ไหน",
+        "thai": "ไหน",
         "hanzi": "哪",
         "pinyin": "Nǎ"
       },
@@ -5040,7 +5040,7 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ที่",
+        "thai": "นั่น",
         "hanzi": "那",
         "pinyin": "Nà"
       },
@@ -5297,7 +5297,7 @@
         "pinyin": "Hěn"
       },
       {
-        "topNote": "ลอย + สว่าง",
+        "topNote": "สวยงาม + สว่าง",
         "showTopArrow": true,
         "thai": "สวย",
         "hanzi": "漂亮",
@@ -5341,7 +5341,7 @@
       {
         "topNote": "ลุกขึ้น + เตียง",
         "showTopArrow": true,
-        "thai": "ลุกขึ้น",
+        "thai": "ตื่นนอน",
         "hanzi": "起床",
         "pinyin": "Qǐchuáng"
       }
@@ -5941,7 +5941,7 @@
         "pinyin": "Xǐhuān"
       },
       {
-        "topNote": "นี่ + ลักษณะนาม",
+        "topNote": "นี่ + ลักษณะนาม(อัน)",
         "showTopArrow": true,
         "thai": "อันนี้",
         "hanzi": "这个",
@@ -5958,7 +5958,7 @@
       "hanzi": "这两个一样。",
       "pinyin": "Zhè liǎng gè yīyàng.",
       "english": "These two are the same.",
-      "thai": "สองคนนี้เหมือนกัน"
+      "thai": "สองอันนี้/คนนี้เหมือนกัน"
     },
     "blocks": [
       {
@@ -5978,7 +5978,7 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ลักษณะนาม",
+        "thai": "ลักษณะนาม (คน/อัน)",
         "hanzi": "个",
         "pinyin": "Gè"
       },
@@ -6000,7 +6000,7 @@
       "hanzi": "我一直在这里等你。",
       "pinyin": "Wǒ yīzhí zài zhèlǐ děng nǐ.",
       "english": "I've been waiting for you here.",
-      "thai": "ฉันรอคุณอยู่ที่นี่"
+      "thai": "ฉันรอคุณอยู่ที่นี่(มาสักพักหนึ่งแล้ว)"
     },
     "blocks": [
       {
@@ -6300,23 +6300,23 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ยาว",
+        "thai": "นาน",
         "hanzi": "久",
-        "pinyin": "Jiǔ"
+        "pinyin": "jiǔ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "เลขที่",
+        "thai": "ไม่",
         "hanzi": "不",
-        "pinyin": "Bù"
+        "pinyin": "bù"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ดู",
+        "thai": "พบ",
         "hanzi": "见",
-        "pinyin": "Jiàn"
+        "pinyin": "jiàn"
       }
     ]
   },
@@ -6344,14 +6344,14 @@
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
-        "topNote": "แห้ง + สุทธิ",
+        "topNote": "แห้ง + สะอาด",
         "showTopArrow": true,
-        "thai": "ทำความสะอาด",
+        "thai": "สะอาด",
         "hanzi": "干净",
-        "pinyin": "Gānjìng"
+        "pinyin": "gānjìng"
       }
     ]
   },
@@ -6375,25 +6375,18 @@
         "pinyin": "Wǒ"
       },
       {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "0",
-        "hanzi": "了",
-        "pinyin": "Le"
-      },
-      {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "แก้",
-        "hanzi": "解",
-        "pinyin": "Jiě"
+        "topNote": "แล้ว+เข้าใจ",
+        "showTopArrow": true,
+        "thai": "เข้าใจแล้ว",
+        "hanzi": "了解",
+        "pinyin": "liǎojiě"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "คุณ",
         "hanzi": "你",
-        "pinyin": "Nǐ"
+        "pinyin": "nǐ"
       }
     ]
   },
@@ -6417,25 +6410,25 @@
         "pinyin": "Wǒ"
       },
       {
-        "topNote": "โดย + ซึ่งไปข้างหน้า",
+        "topNote": "โดย + ข้างหน้า",
         "showTopArrow": true,
-        "thai": "ก่อน",
+        "thai": "ก่อนหน้านี้",
         "hanzi": "以前",
-        "pinyin": "Yǐqián"
+        "pinyin": "yǐqián"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "สด",
+        "thai": "อาศัย",
         "hanzi": "住",
-        "pinyin": "Zhù"
+        "pinyin": "zhù"
       },
       {
-        "topNote": "ทิศเหนือ + ปักกิ่ง",
+        "topNote": "ทิศเหนือ + เมืองหลวง",
         "showTopArrow": true,
         "thai": "ปักกิ่ง",
         "hanzi": "北京",
-        "pinyin": "Běijīng"
+        "pinyin": "běijīng"
       }
     ]
   },
@@ -6452,7 +6445,7 @@
     },
     "blocks": [
       {
-        "topNote": "โดย + กลับ",
+        "topNote": "โดย + ข้างหลัง",
         "showTopArrow": true,
         "thai": "หลังจาก",
         "hanzi": "以后",
@@ -6461,9 +6454,9 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ดู",
+        "thai": "พบ",
         "hanzi": "见",
-        "pinyin": "Jiàn"
+        "pinyin": "jiàn"
       }
     ]
   },
@@ -6482,44 +6475,44 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "WHO",
+        "thai": "ใคร",
         "hanzi": "谁",
         "pinyin": "Shéi"
       },
       {
-        "topNote": "โดย + สำหรับ",
+        "topNote": "โดย + ถือว่า",
         "showTopArrow": true,
-        "thai": "คิด",
+        "thai": "คิดว่า",
         "hanzi": "以为",
-        "pinyin": "Yǐwéi"
+        "pinyin": "yǐwéi"
       },
       {
-        "topNote": "นี้ + รายบุคคล",
+        "topNote": "นี้ + ลักษณะนาม(อัน)",
         "showTopArrow": true,
-        "thai": "นี้",
+        "thai": "อันนี้",
         "hanzi": "这个",
-        "pinyin": "Zhège"
+        "pinyin": "zhège"
       },
       {
-        "topNote": "ทำ + อุตสาหกรรม",
+        "topNote": "ทำ + งานที่ได้รับมอบหมาย",
         "showTopArrow": true,
-        "thai": "การดำเนินการ",
+        "thai": "การบ้าน",
         "hanzi": "作业",
-        "pinyin": "Zuòyè"
+        "pinyin": "zuòyè"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
-        "topNote": "อนุญาต + ง่าย",
+        "topNote": "ยอมให้ + ง่าย",
         "showTopArrow": true,
         "thai": "ง่าย",
         "hanzi": "容易",
-        "pinyin": "Róngyì"
+        "pinyin": "róngyì"
       }
     ]
   },
@@ -6532,7 +6525,7 @@
       "hanzi": "请给我三位日本客人预订饭店。",
       "pinyin": "Qǐng gěi wǒ sān wèi rìběn kèrén yùdìng fàndiàn.",
       "english": "Please make hotel reservations for three Japanese guests.",
-      "thai": "กรุณาจองโรงแรมสำหรับแขกชาวญี่ปุ่นสามคน"
+      "thai": "กรุณาจองโรงแรมสำหรับลูกค้าชาวญี่ปุ่นสามคน"
     },
     "blocks": [
       {
@@ -6547,49 +6540,56 @@
         "showTopArrow": false,
         "thai": "ให้",
         "hanzi": "给",
-        "pinyin": "Gěi"
+        "pinyin": "gěi"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ฉัน",
         "hanzi": "我",
-        "pinyin": "Wǒ"
+        "pinyin": "wǒ"
       },
       {
-        "topNote": "สาม + นิดหน่อย",
-        "showTopArrow": true,
-        "thai": "สามคน",
-        "hanzi": "三位",
-        "pinyin": "Sān wèi"
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "สาม",
+        "hanzi": "三",
+        "pinyin": "sān"
       },
       {
-        "topNote": "วัน + หนังสือ",
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "ท่าน",
+        "hanzi": "位",
+        "pinyin": "wèi"
+      },
+      {
+        "topNote": "ดวงอาทิตย์ + ต้นกำเนิด",
         "showTopArrow": true,
         "thai": "ญี่ปุ่น",
         "hanzi": "日本",
-        "pinyin": "Rìběn"
+        "pinyin": "rìběn"
       },
       {
-        "topNote": "แขก + ประชากร",
+        "topNote": "แขก + คน",
         "showTopArrow": true,
-        "thai": "แขก",
+        "thai": "ลูกค้า",
         "hanzi": "客人",
-        "pinyin": "Kèrén"
+        "pinyin": "kèrén"
       },
       {
-        "topNote": "ก่อน + คำสั่ง",
+        "topNote": "ล่วงหน้า + สั่ง",
         "showTopArrow": true,
-        "thai": "การจอง",
+        "thai": "จองล่วงหน้า",
         "hanzi": "预订",
-        "pinyin": "Yùdìng"
+        "pinyin": "yùdìng"
       },
       {
-        "topNote": "มื้อ + ร้านค้า",
+        "topNote": "มื้อ + ร้าน",
         "showTopArrow": true,
         "thai": "ร้านอาหาร",
         "hanzi": "饭店",
-        "pinyin": "Fàndiàn"
+        "pinyin": "fàndiàn"
       }
     ]
   },
@@ -6610,56 +6610,56 @@
         "showTopArrow": false,
         "thai": "คุณ",
         "hanzi": "你",
-        "pinyin": "Nǐ"
+        "pinyin": "nǐ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "หนังสือ",
         "hanzi": "书",
-        "pinyin": "Shū"
+        "pinyin": "shū"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "แพง",
         "hanzi": "贵",
-        "pinyin": "Guì"
+        "pinyin": "guì"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ฉัน",
         "hanzi": "我",
-        "pinyin": "Wǒ"
+        "pinyin": "wǒ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
-        "topNote": "สะดวก + ควร",
+        "topNote": "ได้เปรียบ + สมควร",
         "showTopArrow": true,
         "thai": "ราคาถูก",
         "hanzi": "便宜",
-        "pinyin": "Piányí"
+        "pinyin": "piányí"
       }
     ]
   },
@@ -6685,30 +6685,30 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ใช่",
+        "thai": "คือ",
         "hanzi": "是",
-        "pinyin": "Shì"
+        "pinyin": "shì"
       },
       {
-        "topNote": "เมื่อวาน + ท้องฟ้า",
+        "topNote": "ก่อนหน้า + วัน",
         "showTopArrow": true,
         "thai": "เมื่อวาน",
         "hanzi": "昨天",
-        "pinyin": "Zuótiān"
+        "pinyin": "zuótiān"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
-        "topNote": "ทำ + อุตสาหกรรม",
+        "topNote": "ทำ + งานที่ได้รับมอบหมาย",
         "showTopArrow": true,
-        "thai": "การดำเนินการ",
+        "thai": "การบ้าน",
         "hanzi": "作业",
-        "pinyin": "Zuòyè"
+        "pinyin": "zuòyè"
       }
     ]
   },
@@ -6725,7 +6725,7 @@
     },
     "blocks": [
       {
-        "topNote": "ท้องฟ้า + แก๊ส",
+        "topNote": "ท้องฟ้า + อากาศ",
         "showTopArrow": true,
         "thai": "สภาพอากาศ",
         "hanzi": "天气",
@@ -6734,23 +6734,23 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ทำ",
+        "thai": "ทำให้",
         "hanzi": "使",
-        "pinyin": "Shǐ"
+        "pinyin": "shǐ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ฉัน",
         "hanzi": "我",
-        "pinyin": "Wǒ"
+        "pinyin": "wǒ"
       },
       {
         "topNote": "เช้า + นอน",
         "showTopArrow": true,
         "thai": "เข้านอนเร็ว",
         "hanzi": "早睡",
-        "pinyin": "Zǎo shuì"
+        "pinyin": "zǎo shuì"
       }
     ]
   },
@@ -6776,37 +6776,37 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "จดหมาย",
         "hanzi": "信",
-        "pinyin": "Xìn"
+        "pinyin": "xìn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มี",
         "hanzi": "有",
-        "pinyin": "Yǒu"
+        "pinyin": "yǒu"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ความสนใจ",
         "hanzi": "趣",
-        "pinyin": "Qù"
+        "pinyin": "qù"
       }
     ]
   },
@@ -6834,21 +6834,35 @@
         "showTopArrow": false,
         "thai": "ยืม",
         "hanzi": "借",
-        "pinyin": "Jiè"
+        "pinyin": "jiè"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ฉัน",
         "hanzi": "我",
-        "pinyin": "Wǒ"
+        "pinyin": "wǒ"
       },
       {
-        "topNote": "หนึ่ง + หนังสือ + หนังสือ",
-        "showTopArrow": true,
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "หนึ่ง",
+        "hanzi": "一",
+        "pinyin": "yī"
+      },
+      {
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "เล่ม",
+        "hanzi": "本",
+        "pinyin": "běn"
+      },
+      {
+        "topNote": "",
+        "showTopArrow": false,
         "thai": "หนังสือ",
-        "hanzi": "一本书",
-        "pinyin": "Yī běn shū"
+        "hanzi": "书",
+        "pinyin": "shū"
       }
     ]
   },
@@ -6874,37 +6888,37 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
-        "topNote": "สุขภาพดี + สุขภาพดี",
+        "topNote": "แข็งแรง + สุขสบาย",
         "showTopArrow": true,
         "thai": "สุขภาพดี",
         "hanzi": "健康",
-        "pinyin": "Jiànkāng"
+        "pinyin": "jiànkāng"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "เปรียบเทียบ",
+        "thai": "กว่า",
         "hanzi": "比",
-        "pinyin": "Bǐ"
+        "pinyin": "bǐ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "คุณ",
         "hanzi": "你",
-        "pinyin": "Nǐ"
+        "pinyin": "nǐ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ดี",
         "hanzi": "好",
-        "pinyin": "Hǎo"
+        "pinyin": "hǎo"
       }
     ]
   },
@@ -6930,37 +6944,37 @@
       {
         "topNote": "ลง + ฝน",
         "showTopArrow": true,
-        "thai": "ฝน",
+        "thai": "ฝนตก",
         "hanzi": "下雨",
-        "pinyin": "Xià yǔ"
+        "pinyin": "xià yǔ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ฉัน",
         "hanzi": "我",
-        "pinyin": "Wǒ"
+        "pinyin": "wǒ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "นำมา",
+        "thai": "พก",
         "hanzi": "带",
-        "pinyin": "Dài"
+        "pinyin": "dài"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ร่ม",
         "hanzi": "伞",
-        "pinyin": "Sǎn"
+        "pinyin": "sǎn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ด้วย",
         "hanzi": "了",
-        "pinyin": "Le"
+        "pinyin": "le"
       }
     ]
   },
@@ -6986,37 +7000,37 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
-        "topNote": "หมวก + ลูกชาย",
+        "topNote": "หมวก + 0",
         "showTopArrow": true,
         "thai": "หมวก",
         "hanzi": "帽子",
-        "pinyin": "Màozǐ"
+        "pinyin": "màozǐ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "รูปภาพ",
+        "thai": "เหมือน",
         "hanzi": "像",
-        "pinyin": "Xiàng"
+        "pinyin": "xiàng"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ฉัน",
         "hanzi": "我",
-        "pinyin": "Wǒ"
+        "pinyin": "wǒ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       }
     ]
   },
@@ -7033,39 +7047,39 @@
     },
     "blocks": [
       {
-        "topNote": "ฉัน + พวกเขา",
+        "topNote": "ฉัน + พวก",
         "showTopArrow": true,
-        "thai": "เรา",
+        "thai": "พวกเรา",
         "hanzi": "我们",
         "pinyin": "Wǒmen"
       },
       {
-        "topNote": "อันดับแรก + ดื่ม",
+        "topNote": "ก่อน + ดื่ม",
         "showTopArrow": true,
         "thai": "ดื่มก่อน",
         "hanzi": "先喝",
-        "pinyin": "Xiān hē"
+        "pinyin": "xiān hē"
       },
       {
-        "topNote": "หนึ่ง + ถ้วย",
+        "topNote": "หนึ่ง + ลักษณะนาม(แก้ว)",
         "showTopArrow": true,
-        "thai": "ถ้วย",
+        "thai": "แก้ว",
         "hanzi": "一杯",
-        "pinyin": "Yībēi"
+        "pinyin": "yībēi"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "อีกครั้ง",
         "hanzi": "再",
-        "pinyin": "Zài"
+        "pinyin": "zài"
       },
       {
-        "topNote": "กิน + มื้อ",
+        "topNote": "กิน + ข้าว",
         "showTopArrow": true,
         "thai": "รับประทานอาหาร",
         "hanzi": "吃饭",
-        "pinyin": "Chīfàn"
+        "pinyin": "chīfàn"
       }
     ]
   },
@@ -7078,43 +7092,43 @@
       "hanzi": "这个城市有一个公园。",
       "pinyin": "Zhège chéngshì yǒu yīgè gōngyuán.",
       "english": "There is a park in this city.",
-      "thai": "ในเมืองนี้มีสวนสาธารณะ"
+      "thai": "เมืองแห่งนี้มีสวนสาธารณะหนึ่งแห่ง"
     },
     "blocks": [
       {
-        "topNote": "นี้ + รายบุคคล",
+        "topNote": "นี้ + ลักษณะนาม（แห่ง）",
         "showTopArrow": true,
         "thai": "นี้",
         "hanzi": "这个",
         "pinyin": "Zhège"
       },
       {
-        "topNote": "เมือง + เมือง",
+        "topNote": "เมือง + ตลาด",
         "showTopArrow": true,
         "thai": "เมือง",
         "hanzi": "城市",
-        "pinyin": "Chéngshì"
+        "pinyin": "chéngshì"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มี",
         "hanzi": "有",
-        "pinyin": "Yǒu"
+        "pinyin": "yǒu"
       },
       {
-        "topNote": "หนึ่ง + รายบุคคล",
+        "topNote": "หนึ่ง + ลักษณะนาม（แห่ง）",
         "showTopArrow": true,
-        "thai": "หนึ่ง",
+        "thai": "หนึ่งแห่ง",
         "hanzi": "一个",
-        "pinyin": "Yīgè"
+        "pinyin": "yīgè"
       },
       {
-        "topNote": "ชาย + สวน",
+        "topNote": "ส่วนรวม + สวน",
         "showTopArrow": true,
-        "thai": "สวน",
+        "thai": "สวนสาธารณะ",
         "hanzi": "公园",
-        "pinyin": "Gōngyuán"
+        "pinyin": "gōngyuán"
       }
     ]
   },
@@ -7127,85 +7141,78 @@
       "hanzi": "除了这本，你还要其他的吗？",
       "pinyin": "Chúle zhè běn, nǐ hái yào qítā de ma?",
       "english": "Besides this one, do you want anything else?",
-      "thai": "นอกจากอันนี้ คุณต้องการอะไรอีกไหม?"
+      "thai": "นอกจากเล่มนี้แล้ว คุณต้องการอะไรอีกไหม?"
     },
     "blocks": [
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ลบ",
+        "thai": "นอกจาก",
         "hanzi": "除",
         "pinyin": "Chú"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "แล้ว",
         "hanzi": "了",
-        "pinyin": "Le"
+        "pinyin": "le"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "นี้",
         "hanzi": "这",
-        "pinyin": "Zhè"
+        "pinyin": "zhè"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "หนังสือ",
+        "thai": "เล่ม",
         "hanzi": "本",
-        "pinyin": "Běn"
+        "pinyin": "běn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "คุณ",
         "hanzi": "你",
-        "pinyin": "Nǐ"
+        "pinyin": "nǐ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "กลับ",
+        "thai": "ยัง",
         "hanzi": "还",
-        "pinyin": "Hái"
+        "pinyin": "hái"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ต้องการ",
         "hanzi": "要",
-        "pinyin": "Yào"
+        "pinyin": "yào"
       },
       {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "ที่",
-        "hanzi": "其",
-        "pinyin": "Qí"
-      },
-      {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "เขา",
-        "hanzi": "他",
-        "pinyin": "Tā"
+        "topNote": "นั้น+อื่นๆ",
+        "showTopArrow": true,
+        "thai": "อย่างอื่น",
+        "hanzi": "其他",
+        "pinyin": "qítā"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "0",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ไหม",
         "hanzi": "吗",
-        "pinyin": "Ma"
+        "pinyin": "ma"
       }
     ]
   },
@@ -7229,67 +7236,53 @@
         "pinyin": "Tā"
       },
       {
-        "topNote": "ที่ + ความเป็นจริง",
+        "topNote": "นั้น + จริง",
         "showTopArrow": true,
         "thai": "จริงๆ แล้ว",
         "hanzi": "其实",
-        "pinyin": "Qíshí"
+        "pinyin": "qíshí"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "สูง",
         "hanzi": "高",
-        "pinyin": "Gāo"
+        "pinyin": "gāo"
       },
       {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "เท่านั้น",
-        "hanzi": "只",
-        "pinyin": "Zhǐ"
-      },
-      {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "ใช่",
-        "hanzi": "是",
-        "pinyin": "Shì"
-      },
-      {
-        "topNote": "ดู + ลุกขึ้น",
+        "topNote": "เท่านั้น + เป็น",
         "showTopArrow": true,
-        "thai": "ดู",
-        "hanzi": "看起",
-        "pinyin": "Kàn qǐ"
+        "thai": "เพียงแต่",
+        "hanzi": "只是",
+        "pinyin": "zhǐshì"
       },
       {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "มา",
-        "hanzi": "来",
-        "pinyin": "Lái"
+        "topNote": "ดู + ลุกขึ้น+มา",
+        "showTopArrow": true,
+        "thai": "ดูเหมือน",
+        "hanzi": "看起来",
+        "pinyin": "kàn qǐ lái"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "เล็ก",
         "hanzi": "小",
-        "pinyin": "Xiǎo"
+        "pinyin": "xiǎo"
       }
     ]
   },
@@ -7315,30 +7308,30 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "คำเสริม",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
-        "topNote": "ชั่วโมง + รอ",
+        "topNote": "เวลา + คอย",
         "showTopArrow": true,
-        "thai": "เมื่อไร",
+        "thai": "ช่วงเวลา",
         "hanzi": "时候",
-        "pinyin": "Shíhòu"
+        "pinyin": "shíhòu"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "เย็น",
+        "thai": "หนาว",
         "hanzi": "冷",
-        "pinyin": "Lěng"
+        "pinyin": "lěng"
       }
     ]
   },
@@ -7355,7 +7348,7 @@
     },
     "blocks": [
       {
-        "topNote": "อาหาร + สิ่ง",
+        "topNote": "อาหาร + สิ่งของ",
         "showTopArrow": true,
         "thai": "อาหาร",
         "hanzi": "食物",
@@ -7364,23 +7357,23 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "มีอยู่",
+        "thai": "อยู่",
         "hanzi": "在",
-        "pinyin": "Zài"
+        "pinyin": "zài"
       },
       {
         "topNote": "น้ำแข็ง + กล่อง",
         "showTopArrow": true,
         "thai": "ตู้เย็น",
         "hanzi": "冰箱",
-        "pinyin": "Bīngxiāng"
+        "pinyin": "bīngxiāng"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ข้างใน",
         "hanzi": "里",
-        "pinyin": "Lǐ"
+        "pinyin": "lǐ"
       }
     ]
   },
@@ -7393,29 +7386,29 @@
       "hanzi": "问题出现了。",
       "pinyin": "Wèntí chūxiànle.",
       "english": "A problem arises.",
-      "thai": "มีปัญหาเกิดขึ้น"
+      "thai": "ปัญหาเกิดขึ้นแล้ว"
     },
     "blocks": [
       {
         "topNote": "ถาม + คำถาม",
         "showTopArrow": true,
-        "thai": "คำถาม",
+        "thai": "ปัญหา",
         "hanzi": "问题",
         "pinyin": "Wèntí"
       },
       {
-        "topNote": "ออก + ตอนนี้",
+        "topNote": "ออก + ปรากฎ",
         "showTopArrow": true,
-        "thai": "ปรากฏ",
+        "thai": "เกิดขึ้น",
         "hanzi": "出现",
-        "pinyin": "Chūxiàn"
+        "pinyin": "chūxiàn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "แล้ว",
         "hanzi": "了",
-        "pinyin": "Le"
+        "pinyin": "le"
       }
     ]
   },
@@ -7428,7 +7421,7 @@
       "hanzi": "两点十分。",
       "pinyin": "Liǎng diǎn shífēn.",
       "english": "Ten past two.",
-      "thai": "สิบสองนาฬิกา."
+      "thai": "สองนาฬิกาสิบนาที"
     },
     "blocks": [
       {
@@ -7441,16 +7434,23 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "จุด",
+        "thai": "นาฬิกา",
         "hanzi": "点",
-        "pinyin": "Diǎn"
+        "pinyin": "diǎn"
       },
       {
-        "topNote": "สิบ + จุด",
-        "showTopArrow": true,
-        "thai": "มาก",
-        "hanzi": "十分",
-        "pinyin": "Shífēn"
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "สิบ",
+        "hanzi": "十",
+        "pinyin": "shí"
+      },
+      {
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "นาที",
+        "hanzi": "分",
+        "pinyin": "fēn"
       }
     ]
   },
@@ -7460,8 +7460,8 @@
     "num": 184,
     "sentence": {
       "index": "184.",
-      "hanzi": "问别人问题。",
-      "pinyin": "Wèn biérén wèntí.",
+      "hanzi": "问其他问题。",
+      "pinyin": "Wèn qítā wèntí.",
       "english": "Ask others questions.",
       "thai": "ถามคำถามอื่น ๆ"
     },
@@ -7474,18 +7474,18 @@
         "pinyin": "Wèn"
       },
       {
-        "topNote": "อย่า + ประชากร",
+        "topNote": "นั้น + อื่น",
         "showTopArrow": true,
-        "thai": "คนอื่น ๆ",
-        "hanzi": "别人",
-        "pinyin": "Biérén"
+        "thai": "อื่น ๆ",
+        "hanzi": "其他",
+        "pinyin": "qítā"
       },
       {
         "topNote": "ถาม + คำถาม",
         "showTopArrow": true,
         "thai": "คำถาม",
         "hanzi": "问题",
-        "pinyin": "Wèntí"
+        "pinyin": "wèntí"
       }
     ]
   },
@@ -7504,23 +7504,23 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "โกน",
+        "thai": "พัด",
         "hanzi": "刮",
         "pinyin": "Guā"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ใหญ่",
+        "thai": "แรง",
         "hanzi": "大",
-        "pinyin": "Dà"
+        "pinyin": "dà"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ลม",
         "hanzi": "风",
-        "pinyin": "Fēng"
+        "pinyin": "fēng"
       }
     ]
   },
@@ -7551,10 +7551,10 @@
     "num": 187,
     "sentence": {
       "index": "187.",
-      "hanzi": "三点一刻。",
-      "pinyin": "Sān diǎn yī kè.",
+      "hanzi": "三点两刻。",
+      "pinyin": "Sān diǎn liǎng kè.",
       "english": "A quarter past three.",
-      "thai": "สามทุ่มครึ่ง."
+      "thai": "สามโมงครึ่ง."
     },
     "blocks": [
       {
@@ -7567,16 +7567,23 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "จุด",
+        "thai": "นาฬิกา",
         "hanzi": "点",
-        "pinyin": "Diǎn"
+        "pinyin": "diǎn"
       },
       {
-        "topNote": "หนึ่ง + แกะสลัก",
-        "showTopArrow": true,
-        "thai": "ช่วงเวลา",
-        "hanzi": "一刻",
-        "pinyin": "Yīkè"
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "สอง",
+        "hanzi": "两",
+        "pinyin": "liǎng"
+      },
+      {
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "(หน่วยเวลา)15 นาที",
+        "hanzi": "刻",
+        "pinyin": "kè"
       }
     ]
   },
@@ -7600,25 +7607,25 @@
         "pinyin": "Wǒ"
       },
       {
-        "topNote": "แค่ + ความสามารถพิเศษ",
+        "topNote": "เพิ่ง + เท่านั้น",
         "showTopArrow": true,
-        "thai": "แค่ตอนนี้",
+        "thai": "เมื่อกี้",
         "hanzi": "刚才",
-        "pinyin": "Gāngcái"
+        "pinyin": "gāngcái"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "มา",
         "hanzi": "来",
-        "pinyin": "Lái"
+        "pinyin": "lái"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "แล้ว",
         "hanzi": "了",
-        "pinyin": "Le"
+        "pinyin": "le"
       }
     ]
   },
@@ -7635,18 +7642,18 @@
     },
     "blocks": [
       {
-        "topNote": "นู๋ + บังคับ",
+        "topNote": "พยายาม + กำลัง",
         "showTopArrow": true,
-        "thai": "ความพยายาม",
+        "thai": "อย่างตั้งใจ",
         "hanzi": "努力",
         "pinyin": "Nǔlì"
       },
       {
-        "topNote": "ศึกษา + นิสัย",
+        "topNote": "ศึกษา + ฝึกฝน",
         "showTopArrow": true,
-        "thai": "ศึกษา",
+        "thai": "เรียน",
         "hanzi": "学习",
-        "pinyin": "Xuéxí"
+        "pinyin": "xuéxí"
       }
     ]
   },
@@ -7674,14 +7681,14 @@
         "showTopArrow": true,
         "thai": "ชอบ",
         "hanzi": "喜欢",
-        "pinyin": "Xǐhuān"
+        "pinyin": "xǐhuān"
       },
       {
-        "topNote": "เคลื่อนไหว + สิ่ง",
+        "topNote": "เคลื่อนไหว + สิ่งของ",
         "showTopArrow": true,
         "thai": "สัตว์",
         "hanzi": "动物",
-        "pinyin": "Dòngwù"
+        "pinyin": "dòngwù"
       }
     ]
   },
@@ -7707,16 +7714,16 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ถุง",
         "hanzi": "包",
-        "pinyin": "Bāo"
+        "pinyin": "bāo"
       }
     ]
   },
@@ -7729,11 +7736,11 @@
       "hanzi": "北方很冷。",
       "pinyin": "Běifāng hěn lěng.",
       "english": "It's cold in the north.",
-      "thai": "ภาคเหนืออากาศหนาวแล้ว."
+      "thai": "ภาคเหนืออากาศหนาวมาก."
     },
     "blocks": [
       {
-        "topNote": "ทิศเหนือ + สี่เหลี่ยม",
+        "topNote": "ทิศเหนือ + ทิศทาง",
         "showTopArrow": true,
         "thai": "ทิศเหนือ",
         "hanzi": "北方",
@@ -7744,14 +7751,14 @@
         "showTopArrow": false,
         "thai": "มาก",
         "hanzi": "很",
-        "pinyin": "Hěn"
+        "pinyin": "hěn"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "เย็น",
         "hanzi": "冷",
-        "pinyin": "Lěng"
+        "pinyin": "lěng"
       }
     ]
   },
@@ -7775,11 +7782,11 @@
         "pinyin": "Bàn"
       },
       {
-        "topNote": "เล็ก + ชั่วโมง",
+        "topNote": "เล็ก + เวลา",
         "showTopArrow": true,
         "thai": "ชั่วโมง",
         "hanzi": "小时",
-        "pinyin": "Xiǎoshí"
+        "pinyin": "xiǎoshí"
       }
     ]
   },
@@ -7803,11 +7810,11 @@
         "pinyin": "Qù"
       },
       {
-        "topNote": "ใต้ + สี่เหลี่ยม",
+        "topNote": "ใต้ + ทิศทาง",
         "showTopArrow": true,
-        "thai": "ใต้",
+        "thai": "ทิศใต้",
         "hanzi": "南方",
-        "pinyin": "Nánfāng"
+        "pinyin": "nánfāng"
       }
     ]
   },
@@ -7824,18 +7831,18 @@
     },
     "blocks": [
       {
-        "topNote": "โสม + เพิ่ม",
+        "topNote": "มีส่วนร่วม + เพิ่ม",
         "showTopArrow": true,
         "thai": "เข้าร่วม",
         "hanzi": "参加",
         "pinyin": "Cānjiā"
       },
       {
-        "topNote": "สด + เคลื่อนไหว",
+        "topNote": "มีชีวิต + เคลื่อนไหว",
         "showTopArrow": true,
         "thai": "กิจกรรม",
         "hanzi": "活动",
-        "pinyin": "Huódòng"
+        "pinyin": "huódòng"
       }
     ]
   },
@@ -7854,23 +7861,23 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "อีกครั้ง",
+        "thai": "อีก",
         "hanzi": "又",
         "pinyin": "Yòu"
       },
       {
         "topNote": "ลง + ฝน",
         "showTopArrow": true,
-        "thai": "ฝน",
+        "thai": "ฝนตก",
         "hanzi": "下雨",
-        "pinyin": "Xià yǔ"
+        "pinyin": "xXià yǔ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "แล้ว",
         "hanzi": "了",
-        "pinyin": "Le"
+        "pinyin": "le"
       }
     ]
   },
@@ -7889,37 +7896,37 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ที่",
+        "thai": "นั่น",
         "hanzi": "那",
         "pinyin": "Nà"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ใช่",
+        "thai": "คือ",
         "hanzi": "是",
-        "pinyin": "Shì"
+        "pinyin": "shì"
       },
       {
         "topNote": "",
         "showTopArrow": false,
         "thai": "ฉัน",
         "hanzi": "我",
-        "pinyin": "Wǒ"
+        "pinyin": "wǒ"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
-        "pinyin": "De"
+        "pinyin": "de"
       },
       {
         "topNote": "ลุง + ลุง",
         "showTopArrow": true,
         "thai": "ลุง",
         "hanzi": "叔叔",
-        "pinyin": "Shūshu"
+        "pinyin": "shūshu"
       }
     ]
   },
@@ -7947,7 +7954,7 @@
         "showTopArrow": true,
         "thai": "กระหายน้ำ",
         "hanzi": "口渴",
-        "pinyin": "Kǒu kě"
+        "pinyin": "kǒu kě"
       }
     ]
   },
@@ -7960,36 +7967,43 @@
       "hanzi": "这是一个句子。",
       "pinyin": "Zhè shì yīgè jùzǐ.",
       "english": "This is a sentence.",
-      "thai": "นี่คือประโยค"
+      "thai": "นี่คือหนึ่งประโยค"
     },
     "blocks": [
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "นี้",
+        "thai": "นี่",
         "hanzi": "这",
         "pinyin": "Zhè"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ใช่",
+        "thai": "คือ",
         "hanzi": "是",
-        "pinyin": "Shì"
+        "pinyin": "shì"
       },
       {
-        "topNote": "หนึ่ง + รายบุคคล",
-        "showTopArrow": true,
+        "topNote": "",
+        "showTopArrow": false,
         "thai": "หนึ่ง",
-        "hanzi": "一个",
-        "pinyin": "Yīgè"
+        "hanzi": "一",
+        "pinyin": "yī"
       },
       {
-        "topNote": "ประโยค + ลูกชาย",
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "ลักษณะนามทั่วไป",
+        "hanzi": "个",
+        "pinyin": "gè"
+      },
+      {
+        "topNote": "ประโยค + 0",
         "showTopArrow": true,
         "thai": "ประโยค",
         "hanzi": "句子",
-        "pinyin": "Jùzǐ"
+        "pinyin": "jùzǐ"
       }
     ]
   },
@@ -8017,14 +8031,21 @@
         "showTopArrow": false,
         "thai": "เท่านั้น",
         "hanzi": "只",
-        "pinyin": "Zhǐ"
+        "pinyin": "zhǐ"
       },
       {
-        "topNote": "ดื่ม + น้ำ",
-        "showTopArrow": true,
-        "thai": "ดื่มน้ำ",
-        "hanzi": "喝水",
-        "pinyin": "Hē shuǐ"
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "ดื่ม",
+        "hanzi": "喝",
+        "pinyin": "hē"
+      },
+      {
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "น้ำ",
+        "hanzi": "水",
+        "pinyin": "shuǐ"
       }
     ]
   },
@@ -8037,20 +8058,27 @@
       "hanzi": "这个宝宝很可爱。",
       "pinyin": "Zhège bǎobǎo hěn kě'ài.",
       "english": "This baby is very cute.",
-      "thai": "ลูกคนนี้น่ารักมาก"
+      "thai": "เด็กน้อยคนนี้น่ารักมาก"
     },
     "blocks": [
       {
         "topNote": "นี้ + รายบุคคล",
         "showTopArrow": true,
         "thai": "นี้",
-        "hanzi": "这个",
-        "pinyin": "Zhège"
+        "hanzi": "这",
+        "pinyin": "Zhè"
+      },
+      {
+        "topNote": "",
+        "showTopArrow": false,
+        "thai": "ลักษณะนาม(นี้)",
+        "hanzi": "个",
+        "pinyin": "ge"
       },
       {
         "topNote": "ล้ำค่า + ล้ำค่า",
         "showTopArrow": true,
-        "thai": "ที่รัก",
+        "thai": "เด็กน้อย",
         "hanzi": "宝宝",
         "pinyin": "Bǎobǎo"
       },
@@ -8062,18 +8090,11 @@
         "pinyin": "Hěn"
       },
       {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "สามารถ",
-        "hanzi": "可",
-        "pinyin": "Kě"
-      },
-      {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "ชอบ",
-        "hanzi": "爱",
-        "pinyin": "Ài"
+        "topNote": "ควรค่าแก่ + รัก",
+        "showTopArrow": true,
+        "thai": "น่ารัก",
+        "hanzi": "可爱",
+        "pinyin": "KěÀi"
       }
     ]
   },
@@ -8086,25 +8107,25 @@
       "hanzi": "司机在哪里？",
       "pinyin": "Sījī zài nǎlǐ?",
       "english": "Where is the driver?",
-      "thai": "คนขับอยู่ที่ไหน?"
+      "thai": "คนขับรถอยู่ที่ไหน?"
     },
     "blocks": [
       {
-        "topNote": "จัดการ + เครื่องจักร",
+        "topNote": "ควบคม + เครื่องจักร",
         "showTopArrow": true,
-        "thai": "คนขับ",
+        "thai": "คนขับรถ",
         "hanzi": "司机",
         "pinyin": "Sījī"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "มีอยู่",
+        "thai": "อยู่",
         "hanzi": "在",
         "pinyin": "Zài"
       },
       {
-        "topNote": "ที่ไหน + ข้างใน",
+        "topNote": "ไหน + ข้างใน",
         "showTopArrow": true,
         "thai": "ที่ไหน",
         "hanzi": "哪里",
@@ -8134,7 +8155,7 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ใช่",
+        "thai": "เป็น",
         "hanzi": "是",
         "pinyin": "Shì"
       },
@@ -8148,12 +8169,12 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ของ",
         "hanzi": "的",
         "pinyin": "De"
       },
       {
-        "topNote": "เดียวกัน + สิ่ง",
+        "topNote": "ร่วมกัน + งาน",
         "showTopArrow": true,
         "thai": "เพื่อนร่วมงาน",
         "hanzi": "同事",
@@ -8181,7 +8202,7 @@
         "pinyin": "Nǐ"
       },
       {
-        "topNote": "เดียวกัน + ความหมาย",
+        "topNote": "เดียวกัน + ความคิด",
         "showTopArrow": true,
         "thai": "เห็นด้วย",
         "hanzi": "同意",
@@ -8190,7 +8211,7 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ไหม",
         "hanzi": "吗",
         "pinyin": "Ma"
       }
@@ -8211,14 +8232,14 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "เลขที่",
+        "thai": "ไม่",
         "hanzi": "不",
         "pinyin": "Bù"
       },
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ต้องการ",
+        "thai": "ต้อง",
         "hanzi": "要",
         "pinyin": "Yào"
       },
@@ -8295,7 +8316,7 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "0",
+        "thai": "ไหม",
         "hanzi": "吗",
         "pinyin": "Ma"
       }
@@ -8323,12 +8344,12 @@
       {
         "topNote": "",
         "showTopArrow": false,
-        "thai": "ใช่",
+        "thai": "เป็น",
         "hanzi": "是",
         "pinyin": "Shì"
       },
       {
-        "topNote": "หนึ่ง + รายบุคคล",
+        "topNote": "หนึ่ง + ลักษณนามทั่วไป",
         "showTopArrow": true,
         "thai": "หนึ่ง",
         "hanzi": "一个",
@@ -8337,7 +8358,7 @@
       {
         "topNote": "ประเทศ + บ้าน",
         "showTopArrow": true,
-        "thai": "ชาติ",
+        "thai": "ประเทศ",
         "hanzi": "国家",
         "pinyin": "Guójiā"
       }
@@ -8356,18 +8377,11 @@
     },
     "blocks": [
       {
-        "topNote": "รูปภาพ + หนังสือ",
+        "topNote": "รูปภาพ + หนังสือ+อาคาร",
         "showTopArrow": true,
-        "thai": "หนังสือ",
-        "hanzi": "图书",
-        "pinyin": "Túshū"
-      },
-      {
-        "topNote": "",
-        "showTopArrow": false,
-        "thai": "ศาลา",
-        "hanzi": "馆",
-        "pinyin": "Guǎn"
+        "thai": "ห้องหนังสือ",
+        "hanzi": "图书馆",
+        "pinyin": "TúshūGuǎn"
       },
       {
         "topNote": "",
@@ -11205,7 +11219,7 @@
         "pinyin": "Hěn"
       },
       {
-        "topNote": "ทิศทาง / ด้าน  + / คล่องตัว",
+        "topNote": "ทิศทาง / ด้าน + / คล่องตัว",
         "showTopArrow": true,
         "thai": "สะดวก",
         "hanzi": "方便",
@@ -11541,7 +11555,7 @@
         "pinyin": "Nǐ"
       },
       {
-        "topNote": "พัก  + หยุด",
+        "topNote": "พัก + หยุด",
         "showTopArrow": true,
         "thai": "พักผ่อน",
         "hanzi": "休息",
@@ -12018,7 +12032,7 @@
       },
       {
         "topNote": "",
-        "showTopArrow": true,
+        "showTopArrow": false,
         "thai": "โต๊ะ",
         "hanzi": "桌子",
         "pinyin": "Zhuōzǐ"
