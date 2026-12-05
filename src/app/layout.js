@@ -1,4 +1,4 @@
-import { Sarabun, Noto_Sans_SC } from "next/font/google";
+import { Sarabun } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { AlertProvider } from "@/providers/AlertProvider";
@@ -14,13 +14,6 @@ const sarabun = Sarabun({
   display: "swap",
 });
 
-const notoSansSC = Noto_Sans_SC({
-  variable: "--font-noto-sans-sc",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
 export const metadata = {
   title: "Chinese Learning App",
   description: "Learn Chinese Vocabulary",
@@ -30,6 +23,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
         {/* Google Tag Manager - Global site tag (gtag.js) */}
         <Script
           async
@@ -52,8 +51,11 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       <body
-        className={`${sarabun.variable} ${notoSansSC.variable} antialiased flex flex-col min-h-screen`}
-        style={{ fontFamily: 'var(--font-sarabun), var(--font-noto-sans-sc), sans-serif' }}
+        className={`${sarabun.variable} antialiased flex flex-col min-h-screen`}
+        style={{
+          '--font-noto-sans-sc': '"Noto Sans SC"',
+          fontFamily: 'var(--font-sarabun), "Noto Sans SC", sans-serif',
+        }}
       >
         <AlertProvider>
           <Navbar />
